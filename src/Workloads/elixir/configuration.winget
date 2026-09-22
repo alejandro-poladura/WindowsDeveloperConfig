@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+#
+#     winget configure --file scripts/windows/elixir/configuration.winget `
+#         --accept-configuration-agreements `
+#         --disable-interactivity
+#
+$schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+metadata:
+  winget:
+    processor: dscv3
+resources:
+  - name: ErlangOTP
+    type: Microsoft.WinGet/Package
+    properties:
+      id: Erlang.ErlangOTP
+      source: winget
+      acceptAgreements: true
+    metadata:
+      description: Install Erlang/OTP (BEAM runtime Elixir compiles to)
+      winget:
+        securityContext: elevated
+
+  - name: Elixir
+    type: Microsoft.WinGet/Package
+    dependsOn:
+      - ErlangOTP
+    properties:
+      id: Elixir.Elixir
+      source: winget
+      acceptAgreements: true
+    metadata:
+      description: Install Elixir (provides elixir + iex + mix)
+      winget:
+        securityContext: elevated

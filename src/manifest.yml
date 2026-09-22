@@ -242,6 +242,22 @@ flows:
       expected: src/tests/python/expected.txt
       version: "python --version; uv --version"
 
+  - id: elixir
+    name: Elixir
+    description: Elixir + Erlang/OTP
+    category: languages
+    tags: [elixir, erlang, otp, beam]
+    icon: 💧
+    onboardingUrl: https://elixir-lang.org/install.html
+    os: [windows]
+    windows:
+      install: Workloads/elixir/install.ps1
+      configuration: Workloads/elixir/configuration.winget
+      build: ""
+      run: elixir src/tests/elixir/hello.exs
+      expected: src/tests/elixir/expected.txt
+      version: "elixir --version"
+
   - id: sql
     name: Lightweight SQL Developer
     description: SQL Server Developer + sqlcmd + VS Code SQL database projects extension
